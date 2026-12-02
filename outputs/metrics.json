@@ -1,0 +1,172 @@
+{
+  "version": "1.0.0",
+  "citation": "Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H.",
+  "seed": 42,
+  "test_size": 0.3,
+  "n_train": 21000,
+  "n_holdout": 9000,
+  "default_rate_train": 0.22119,
+  "default_rate_holdout": 0.221222,
+  "mean_pd_train": 0.22119,
+  "mean_pd_holdout": 0.219475,
+  "scaling": {
+    "pdo": 20.0,
+    "target_score": 600.0,
+    "target_odds": 50.0
+  },
+  "base_points": 523,
+  "features": [
+    {
+      "feature": "repay_status",
+      "coefficient": -0.740033,
+      "p_value": 0.0,
+      "iv": 0.894222
+    },
+    {
+      "feature": "prior_late",
+      "coefficient": -0.483096,
+      "p_value": 0.0,
+      "iv": 0.688826
+    },
+    {
+      "feature": "limit_bal",
+      "coefficient": -0.491231,
+      "p_value": 0.0,
+      "iv": 0.167278
+    }
+  ],
+  "dropped": [
+    {
+      "feature": "education",
+      "reason": "low_iv",
+      "iv": 0.014668
+    },
+    {
+      "feature": "age",
+      "reason": "low_iv",
+      "iv": 0.01074
+    },
+    {
+      "feature": "marriage",
+      "reason": "low_iv",
+      "iv": 0.004762
+    },
+    {
+      "feature": "utilization",
+      "reason": "not_significant",
+      "coefficient": -0.019672,
+      "p_value": 0.832745
+    },
+    {
+      "feature": "pay_ratio",
+      "reason": "not_significant",
+      "coefficient": 0.003504,
+      "p_value": 0.956066
+    }
+  ],
+  "scorecard_train": {
+    "auc": 0.762612,
+    "gini": 0.525224,
+    "ks": 0.41876
+  },
+  "scorecard_holdout": {
+    "auc": 0.743533,
+    "gini": 0.487067,
+    "ks": 0.393883
+  },
+  "gbm_train": {
+    "auc": 0.793562,
+    "gini": 0.587124,
+    "ks": 0.441483
+  },
+  "gbm_holdout": {
+    "auc": 0.772014,
+    "gini": 0.544028,
+    "ks": 0.399881
+  },
+  "repay_status_only_holdout": {
+    "auc": 0.700408,
+    "gini": 0.400816,
+    "ks": 0.360391
+  },
+  "psi": 0.000527,
+  "calibration_weighted_abs_gap": 0.015556,
+  "expected_loss_holdout": {
+    "lgd": 0.45,
+    "ead": 461734776.0,
+    "el": 43012211.384668,
+    "el_per_ead": 0.093154
+  },
+  "grades_holdout": [
+    {
+      "grade": 1,
+      "pd_upper": 0.02,
+      "n": 0,
+      "share": 0.0,
+      "mean_pd": null,
+      "default_rate": null
+    },
+    {
+      "grade": 2,
+      "pd_upper": 0.05,
+      "n": 0,
+      "share": 0.0,
+      "mean_pd": null,
+      "default_rate": null
+    },
+    {
+      "grade": 3,
+      "pd_upper": 0.1,
+      "n": 1043,
+      "share": 0.115889,
+      "mean_pd": 0.089488,
+      "default_rate": 0.108341
+    },
+    {
+      "grade": 4,
+      "pd_upper": 0.15,
+      "n": 4683,
+      "share": 0.520333,
+      "mean_pd": 0.123821,
+      "default_rate": 0.120649
+    },
+    {
+      "grade": 5,
+      "pd_upper": 0.22,
+      "n": 1045,
+      "share": 0.116111,
+      "mean_pd": 0.188789,
+      "default_rate": 0.218182
+    },
+    {
+      "grade": 6,
+      "pd_upper": 0.35,
+      "n": 777,
+      "share": 0.086333,
+      "mean_pd": 0.270072,
+      "default_rate": 0.293436
+    },
+    {
+      "grade": 7,
+      "pd_upper": 0.5,
+      "n": 419,
+      "share": 0.046556,
+      "mean_pd": 0.437812,
+      "default_rate": 0.417661
+    },
+    {
+      "grade": 8,
+      "pd_upper": 1.0,
+      "n": 1033,
+      "share": 0.114778,
+      "mean_pd": 0.688785,
+      "default_rate": 0.660213
+    }
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0"
+  }
+}
